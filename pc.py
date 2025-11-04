@@ -127,7 +127,11 @@ def fetch_problem(problem_id):
                 
                 if samples:
                     md_result += f"## 输入输出样例\n\n"
-                    for i, (inp, out) in enumerate(samples):
+                    for i, sample in enumerate(samples):
+                        inp = sample.get('input') if isinstance(sample, dict) else sample[0]
+                        out = sample.get('output') if isinstance(sample, dict) else sample[1]
+                        inp = inp or ''
+                        out = out or ''
                         md_result += f"### 输入 #{i + 1}\n```\n{inp}\n```\n\n"
                         md_result += f"### 输出 #{i + 1}\n```\n{out}\n```\n\n"
                 
